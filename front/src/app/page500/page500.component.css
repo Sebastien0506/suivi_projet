@@ -1,0 +1,35 @@
+.page500{
+    width: 100%;
+    height: calc(100vh - 56px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cardError {
+    width: 80%;
+    height: 400px;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5%;
+}
+
+.icon{
+    font-size: 100px;
+    width: 100px;
+    height: 100px;
+
+    color: #475569;
+    
+}
+
+span{
+    font-size: 30px;
+}
+
+p{
+    color: darkgray;
+}
