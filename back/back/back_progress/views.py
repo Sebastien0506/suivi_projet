@@ -5,18 +5,18 @@ from rest_framework.decorators import api_view, permission_classes, authenticati
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.http import JsonResponse
 from rest_framework.response import Response
-from back.back_progress.models import User
-from back.back_progress.services.serializer import UserSerializer, LoginSerializer, UpdateUserSerializer
+from back.back_progress.models import User, Project, Objective
+from back.back_progress.services.serializer import UserSerializer, LoginSerializer, UpdateUserSerializer, ProjectSerializer, ObjectiveSerializer
 from rest_framework_simplejwt.exceptions import AuthenticationFailed, TokenError
 from rest_framework_simplejwt.tokens import RefreshToken, AccessToken
-from rest_framework import status
+from rest_framework import status, serializers
 from django.contrib.auth import authenticate, get_user_model
 from django.dispatch import receiver
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
 from django.urls import reverse
 from django_rest_passwordreset.signals import reset_password_token_created
-
+from django.db import DatabaseError, transaction
 #On crée le jeton csrf
 @ensure_csrf_cookie
 def get_csrf(request) :
@@ -297,6 +297,208 @@ def update_user(request) :
             },
             status=status.HTTP_400_BAD_REQUEST
         )
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def createProject(request) :
+
+   
+
+    serializer = ProjectSerializer(data=request.data)
+
+    #Si le serializer n'est pas valide on renvoi un message d'erreur
+    if not serializer.is_valid() :
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+    
+    #On sauvegarde le serializer
+    try :
+        serializer.save(user=request.user)
+
+        return Response(
+            {
+                "success" : "Projet crée avec succès."
+            },
+            status=status.HTTP_201_CREATED
+        )
+    except Exception as e:
+        return Response(
+            {
+                "error": f"Erreur lors de la création du projet : {e}"
+            },
+            status=status.HTTP_400_BAD_REQUEST
+        )
+    
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def get_my_project(request):
+
+    #On récupère les projet de l'utilisateur
+    projects = Project.objects.filter(user=request.user)
+
+    serializer = ProjectSerializer(projects, many=True)
+    print(projects)
+
+    return Response(
+        serializer.data,
+
+        status=status.HTTP_200_OK
+    )
+#SERT A MODIFIER L'ÉTAT DES OBJECTIF
+@api_view(["PUT"])
+@permission_classes([IsAuthenticated])
+def update_objectif(request) :
+    
+    #On récupère les objective
+    objectives : list =  request.data.get("objectives")
+    if not isinstance(objectives, list) :
+        return Response(
+            {
+                "error" : "Les objectif ne sont pas une liste"
+            },
+            status=status.HTTP_400_BAD_REQUEST
+        )
+    try :
+
+        with transaction.atomic() :
+            for objectif in objectives:
+                objective = Objective.objects.filter(
+                    id=objectif["id"],
+                    project__user=request.user
+                ).first()
+
+                if objective is None :
+                    raise serializers.ValidationError("Objectif introuvable")
+
+                #On initialise le serializer
+                serializer = ObjectiveSerializer(objective, data={"is_completed": objectif["is_completed"]}, partial=True)
+
+                #On essaye de sauvegarder les données
+                
+                    #Si le serializer n'est pas valide
+                if not serializer.is_valid() :
+                    return Response(
+                        serializer.errors,
+                        status=status.HTTP_400_BAD_REQUEST
+                    )
+                serializer.save()
+
+                
+            return Response(
+                {
+                    "success" : "Modification réussi"
+                },
+                status=status.HTTP_200_OK
+            )
+    except DatabaseError :
+                return Response(
+                    {
+                        "error" : "Erreur lors de l'enregistrement"
+                    },
+                    status=status.HTTP_400_BAD_REQUEST
+                )
+#SERT A MODIFIER LE PROJET
+@api_view(["PUT"])
+@permission_classes([IsAuthenticated])
+def update_project(request, project_id) :
+
+    #On récupère le projet dans la db 
+    project = Project.objects.filter(
+        id=project_id,
+        user=request.user
+    ).first()
+
+    #si le projet n'existe pas 
+    if project is None :
+        return Response(
+            {
+                "error" : "Le projet n'existe pas"
+            },
+            status=status.HTTP_400_BAD_REQUEST
+        )
+    
+    try :
+
+        #On initiliase le serializer en lui passant le projet
+        serializer = ProjectSerializer(project, data=request.data, partial=True)
+        #Si le serializer n'est pas valide on renvoi un message d'erreur
+        if not serializer.is_valid() :
+            return Response(
+                {"error" : "Erreur lors e la modification"},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+        #Si il est valide on le sauvegarde
+        serializer.save()
+        #On retourne la réponse
+        return Response(
+            {
+                "success": "Projet modifier avec succès"
+            },
+            status=status.HTTP_200_OK
+        )
+    #On gère les exceptions
+    except Exception as e :
+        return Response(
+            {
+                "error" : f"Erreur {e}"
+            },
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR
+        )
+
+@api_view(["DELETE"])
+@permission_classes([IsAuthenticated])
+def delete_objectif(request, objectif_id) :
+
+    if not objectif_id :
+        return Response(
+            {
+                "error" : "Id de l'objectif a supprimer manquant"
+            },
+            status=status.HTTP_400_BAD_REQUEST
+        )
+    
+    #On récupère l'objectif
+    objectif = Objective.objects.filter(id=objectif_id).first()
+
+    if objectif is None :
+        return Response(
+            {
+                "error" : "Objectif introuvable"
+            },
+            status=status.HTTP_400_BAD_REQUEST
+        )
+    
+    try :
+        objectif.delete()
+
+        return Response(
+            {
+                "success" : "Suppression de l'objectif réussi."
+            },
+            status=status.HTTP_200_OK
+        )
+    
+    except Exception as e :
+        return Response(
+            {
+                "error" : f"Erreur lors de la suppression de l'objectfi: {e}"
+            },
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR
+        )
+
+
+    
+
+        
+
+
+
+
+
+    
 
 
 
