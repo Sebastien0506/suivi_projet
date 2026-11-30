@@ -1,0 +1,25 @@
+.page404{
+    
+    width: 100%;
+    height: calc(100vh - 56px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.cardError {
+    background-color: whitesmoke;
+    width: 50%;
+    height: 300px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5%;
+    box-shadow: 2px 2px 2px 2px grey;
+}
+.icon {
+    font-size: 60px;
+    width: 60px;
+    height: 60px;
+}
