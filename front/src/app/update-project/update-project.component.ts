@@ -36,7 +36,7 @@ export class UpdateProjectComponent {
   ngOnInit(){
       //on récupère le projet
       this.myProject = this.projectService.selectedProject;
-      console.log("Projet a modifier :", this.myProject);
+      
     
   }
 
@@ -64,10 +64,10 @@ export class UpdateProjectComponent {
           duration: 3000
         }
       );
-      console.log("Aucun nouveau objectif");
+     
       return false;
     }
-    console.log("Objectif dans le tableau objectives :", objectifs);
+    
 
     //On crée le regex pour vérifier les titres des objectifs
     const regexObjectif = /^[\p{L}\p{N} \.-_]+$/u;
@@ -81,7 +81,7 @@ export class UpdateProjectComponent {
       if(!regexObjectif.test(normalizeTitleObjectif)){
         return false;
       }
-       console.log("objectif :", objectif);
+       
 
 
     }
@@ -123,7 +123,7 @@ export class UpdateProjectComponent {
 
     //On récupère l'id du projet
     const project_id = this.myProject?.id;
-    console.log("id du projet : ", project_id);
+    
     
     if(project_id){
        //On crée la variable data 
