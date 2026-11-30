@@ -1,1 +1,22 @@
-<p>page401 works!</p>
+<div class="page401">
+    <div class="cardError">
+        <mat-icon class="icon">report</mat-icon>
+        <span>401</span>
+        <span>Non autorisé</span>
+        <p>Vous n'ête pas autorisé à accéder à cette page.</p>
+        <div class="button">
+            @if(logged.isLogged()){
+                <button mat-flat-button (click)="redirect()">Retour à la page d'accueil</button>
+                 
+            }
+            @else {
+                <button mat-flat-button (click)="redirectLogin()">Connexion</button>
+                <button mat-flat-button (click)="redirectRegister()">Inscription</button>
+            }
+            
+        </div>
+        
+    </div>
+    
+     
+</div>
