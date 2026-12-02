@@ -7,19 +7,23 @@
     justify-content: center;
 }
 .cardError {
-    background-color: whitesmoke;
-    width: 50%;
-    height: 300px;
-    border-radius: 10px;
+    width: 80%;
+    height: 400px; 
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 5%;
-    box-shadow: 2px 2px 2px 2px grey;
+    gap: 10%;
 }
-.icon {
+
+mat-icon {
     font-size: 60px;
     width: 60px;
     height: 60px;
+    color: #f59e0b;
 }
+
+span{
+    font-size: 30px;
+}
+

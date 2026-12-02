@@ -1,13 +1,13 @@
 .page401{
     width: 100%;
     height: calc(100vh - 56px);
-    background-color: aqua;
+   
     display: flex;
     justify-content: center;
     align-items: center;
 }
 .cardError{
-    background-color: whitesmoke;
+   
     width: 80%;
     height: 400px;
     display: flex;
