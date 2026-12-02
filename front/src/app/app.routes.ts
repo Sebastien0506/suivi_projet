@@ -26,5 +26,5 @@ export const routes: Routes = [
     {path: 'page400', component: Page400Component},
     {path: 'page401', component: Page401Component},
     {path: 'page500', component: Page500Component},
-    {path: 'page404', component: Page404Component},
+    {path: '**', component: Page404Component},
 ];
