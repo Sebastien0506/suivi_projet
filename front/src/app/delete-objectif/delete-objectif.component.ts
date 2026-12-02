@@ -26,7 +26,7 @@ export class DeleteObjectifComponent {
 
   //Fonction pour fermer le module de dialog
   closeDialog(){
-       this.dialogRef.close();
+       this.dialogRef.close(false);
   }
 
   //Fonction pour supprimer l'objectif
@@ -41,7 +41,7 @@ export class DeleteObjectifComponent {
           //Si le satut de la requête est 200 on redirige l'utilisateur vers la page de ces projet
           if (res.status === 200) {
                this.router.navigate(['/myProject']);
-               this.dialogRef.close();
+               this.dialogRef.close(true);
           }
           
         },

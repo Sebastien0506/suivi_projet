@@ -1,55 +1,64 @@
-<button mat-button routerLink="/createProject">
-    <mat-icon>add_box</mat-icon>
-</button>
 <div class="pageProject">
-    @for(project of myProject; track project.id){
+    <div class="cardProject">
+        <button mat-raised-button routerLink="/createProject" class="add-project">
+            <mat-icon>create_new_folder</mat-icon>
+            Ajoutez de nouveaux projet
+        </button>
+        @for(project of myProject; track project.id){
     
-        <div class="panel">
-            <mat-accordion>
-                <mat-expansion-panel (opened)="panelOpenState.set(true)" (closed)="panelOpenState.set(false)">
-                    <mat-expansion-panel-header>
-                    
-                            <mat-panel-title>@switch(project.project_type){
-                                @case('web'){
-                                    <mat-icon>code</mat-icon>
-                                }
-                                @case('music'){
-                                    <mat-icon>music_note</mat-icon>
-                                }
-                                @case('video'){
-                                    <mat-icon>movie</mat-icon>
-                                }
-                                @case('design'){
-                                    <mat-icon>palete</mat-icon>
-                                }
-                                @default {
-                                    <mat-icon>folder</mat-icon>
-                                }
-                                } {{project.title}}</mat-panel-title>
-                            <mat-panel-description>
-                                <span>Progession du projet</span>
-                                <mat-progress-bar mode="determinate" [value]="calculateProgress(project)"></mat-progress-bar>
-                            </mat-panel-description>
-                    
+            <div class="panel">
+                <mat-accordion>
+                    <mat-expansion-panel (opened)="panelOpenState.set(true)" (closed)="panelOpenState.set(false)">
+                        <mat-expansion-panel-header>
                         
+                                <mat-panel-title>@switch(project.project_type){
+                                    @case('web'){
+                                        <mat-icon>code</mat-icon>
+                                    }
+                                    @case('music'){
+                                        <mat-icon>music_note</mat-icon>
+                                    }
+                                    @case('video'){
+                                        <mat-icon>movie</mat-icon>
+                                    }
+                                    @case('design'){
+                                        <mat-icon>palete</mat-icon>
+                                    }
+                                    @default {
+                                        <mat-icon>folder</mat-icon>
+                                    }
+                                    } {{project.title}}</mat-panel-title>
+                                <mat-panel-description>
+                                    <span>Progession du projet</span>
+                                    <mat-progress-bar mode="determinate" [value]="calculateProgress(project)"></mat-progress-bar>
+                                </mat-panel-description>
                         
-                    </mat-expansion-panel-header>
-                    @for(objective of project.objectives; track $index){
+                            
+                            
+                        </mat-expansion-panel-header>
+                        <div class="objectif">
+                            @for(objective of project.objectives; track $index){
+                                
+                                <span>
+                                   <mat-checkbox [checked]="objective.is_completed" (change)="updateObjective(objective, $event.checked)">{{objective.title}}</mat-checkbox>
+                                </span>
+                                
+                           }
+                        </div>
+                        <button class="add-objectif" (click)="sendRequestObjectif(project.id)" mat-raised-button>Ajoutez des objectifs</button>
+
                         
-                         <span>
-                            <mat-checkbox [checked]="objective.is_completed" (change)="updateObjective(objective, $event.checked)">{{objective.title}}</mat-checkbox>
-                         </span>
-                         
-                    }
-                    <button (click)="sendRequestObjectif(project.id)" mat-raised-button>Enregistrez les objectifs</button>
-                   
-                </mat-expansion-panel>
-            </mat-accordion>
-            <button (click)="updateProject(project)" mat-button><mat-icon>border_color</mat-icon></button>
-        </div>
+                       
+                    </mat-expansion-panel>
+                </mat-accordion>
+                <button (click)="updateProject(project)" mat-button><mat-icon>border_color</mat-icon></button>
+            </div>
+            
         
+        }
+    </div>
     
-    }
+    
 </div>
 
 

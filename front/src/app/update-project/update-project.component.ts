@@ -98,16 +98,19 @@ export class UpdateProjectComponent {
         height: "150px",
       }
      )
+     
      dialogRef.afterClosed().subscribe(result => {
-      this.message.set("Suppression de l'objectif réussi.");
-      this.snackBar.open(
-        this.message(),
-        "Fermer",
-        {
-          duration: 3000
-        }
-      )
-     });
+      if(result === true){
+        this.message.set("Suppression de l'objectif réussi.");
+        this.snackBar.open(
+          this.message(),
+          "Fermer",
+          {
+            duration: 3000
+          }
+        )
+      }
+    });
      
   }
 

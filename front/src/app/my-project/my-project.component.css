@@ -1,5 +1,5 @@
 .pageProject{
-    background-color: aqua;
+   
     width: 100%;
     height: calc(100vh - 50px);
     display: flex;
@@ -7,8 +7,23 @@
     align-items: center;
 }
 
-.panel {
+.cardProject{
+    
     width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5%;
+    
+}
+
+.add-project{
+    
+    align-self: flex-end;
+}
+.panel {
+    width: 100%;
     margin-top: 5%;
     display: flex;
 }
@@ -29,4 +44,17 @@ mat-progress-bar {
 mat-accordion {
     flex: 1;
     min-width: 0;
+}
+
+.objectif {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+
+.add-objectif{
+    display: flex;
+    margin: 15px auto 0;
 }
