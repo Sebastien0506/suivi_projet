@@ -1,1 +1,31 @@
-<p>home-page works!</p>
+<div class="homePage">
+    <!---SI L'UTILISATEUR N'EST PAS CONNECTER-->
+    @if(!logged.isLogged()){
+        <mat-icon class="icon">folder_open</mat-icon>
+    
+        <h4>Nom du site</h4>
+    
+        <p>Vos projets, vos objectifs, votre progression.</p>
+        <span>Organisez vos projet, définissez vos objectifs et visualisez votre progression depuis un seul espace.</span>
+    
+        
+        <button mat-flat-button style="background-color: green; margin-top: 20px;" (click)="openDialog()">
+            Commencez maintenant
+            <mat-icon iconPositionEnd >arrow_forward</mat-icon>
+        </button>
+    }
+    @else {
+        <!---SI L'UTILISATEUR EST CONNECTER-->
+        <p>Bonjour, {{username()}}</p>
+
+        <p>Que voulez-vous faire aujourd'hui</p>
+
+        <p>Créez un nouveaux projet(avec l'icon projet)</p>
+        <p>Voir mes projet</p>
+    }
+
+    
+</div>
+
+<p>État de la connexion: {{ logged.isLogged()}}</p>
+
