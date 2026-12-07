@@ -33,12 +33,14 @@ export class NavBarComponent {
      this.logged.checkLogin();
     }
 
-
+    redirectMyProject(){
+      this.route.navigate(['/myProject']);
+    }
 
     openDialogConnexion(){
       const dialogRef = this.dialog.open(LoginComponent, { width: '400px', height:'600px'});
       dialogRef.afterClosed().subscribe(result => {
-        this.route.navigate(["/myProject"]);
+        this.route.navigate(["/"]);
       })
     }
 

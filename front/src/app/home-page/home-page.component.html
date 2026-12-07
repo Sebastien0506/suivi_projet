@@ -16,16 +16,20 @@
     }
     @else {
         <!---SI L'UTILISATEUR EST CONNECTER-->
-        <p>Bonjour, {{username()}}</p>
+        <div class="userLogin">
+            <h4>Bonjour, {{username()}}</h4>
 
-        <p>Que voulez-vous faire aujourd'hui</p>
-
-        <p>Créez un nouveaux projet(avec l'icon projet)</p>
-        <p>Voir mes projet</p>
+            <p>Que voulez-vous faire aujourd'hui ?</p>
+            <div class="button_project">
+                 <!-- <p>Créez un nouveaux projet(avec l'icon projet)</p> -->
+                <button class="button" mat-raised-button (click)="redirectCreateProject()"><mat-icon class="icon_project">create_new_folder</mat-icon>Créez un nouveau projet</button>
+                <button class="button" mat-raised-button (click)="redirectMyproject()"><mat-icon class="icon_project">folder_shared</mat-icon> Voir mes projets</button>
+            </div>
+            
+        </div>
+        
     }
-
-    
 </div>
 
-<p>État de la connexion: {{ logged.isLogged()}}</p>
+
 
