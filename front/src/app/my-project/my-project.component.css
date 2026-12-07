@@ -26,6 +26,7 @@
     width: 100%;
     margin-top: 5%;
     display: flex;
+    
 }
 
 mat-expansion-panel-header mat-panel-description{
@@ -57,4 +58,10 @@ mat-accordion {
 .add-objectif{
     display: flex;
     margin: 15px auto 0;
+}
+
+@media  screen and (max-width:650px) {
+    .cardProject{
+        width: 90%;
+    }
 }

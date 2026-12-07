@@ -52,15 +52,22 @@ export class NavBarComponent {
       //On appel la fonction pour supprimer les cookies
       this.navBarService.logout().subscribe({
         next: (response) => {
-             this.successMessage.set(response.message ?? '');
-             this.snackBar.open(
+          if(response.status === 200){
+            if(response.body){
+              this.successMessage.set(response.body.message);
+            }
+            this.snackBar.open(
               this.successMessage(),
               "Fermer",
               {
                 duration: 3000
               }
-             )
-             this.logged.isLogged.set(false);
+            )
+            this.logged.isLogged.set(false);
+
+            this.route.navigate(["/"]);
+          }
+             
         },
         error: (error) => {
           console.error(error);

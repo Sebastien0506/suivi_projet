@@ -1,18 +1,21 @@
 <div class="homePage">
     <!---SI L'UTILISATEUR N'EST PAS CONNECTER-->
     @if(!logged.isLogged()){
-        <mat-icon class="icon">folder_open</mat-icon>
+        <div class="userNotLogin">
+            <mat-icon class="icon">folder_open</mat-icon>
     
-        <h4>Nom du site</h4>
-    
-        <p>Vos projets, vos objectifs, votre progression.</p>
-        <span>Organisez vos projet, définissez vos objectifs et visualisez votre progression depuis un seul espace.</span>
-    
+            <h4>Nom du site</h4>
         
-        <button mat-flat-button style="background-color: green; margin-top: 20px;" (click)="openDialog()">
-            Commencez maintenant
-            <mat-icon iconPositionEnd >arrow_forward</mat-icon>
-        </button>
+            <p>Vos projets, vos objectifs, votre progression.</p>
+            <span>Organisez vos projet, définissez vos objectifs et visualisez votre progression depuis un seul espace.</span>
+        
+            
+            <button mat-flat-button style="background-color: green; margin-top: 20px;" (click)="openDialog()">
+                Commencez maintenant
+                <mat-icon iconPositionEnd >arrow_forward</mat-icon>
+            </button>
+        </div>
+        
     }
     @else {
         <!---SI L'UTILISATEUR EST CONNECTER-->
