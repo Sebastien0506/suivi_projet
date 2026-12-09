@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+import { HttpResponse } from '@angular/common/http';
 
 export interface MyProject{
   id: number;
@@ -18,6 +19,10 @@ export interface Objective {
   id: number;
   title: string;
   is_completed: boolean;
+}
+
+export interface DeleteProjectResponse{
+  success: string;
 }
 
 export interface ResponseUpdateObjectif{
@@ -39,5 +44,9 @@ export class MyProjectService {
 
   sendUpdateObjectif(data: any): Observable<ResponseUpdateObjectif>{
     return this.http.put<ResponseUpdateObjectif>('/api/update_objectif/', data, {withCredentials: true});
+  }
+
+  sendDeleteProject(projectId: number): Observable<HttpResponse<DeleteProjectResponse>>{
+    return this.http.delete<DeleteProjectResponse>(`api/delete_project/${projectId}/`, {observe:'response', withCredentials:true});
   }
 }

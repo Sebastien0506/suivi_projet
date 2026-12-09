@@ -98,7 +98,7 @@ def register(request) :
             key="access_token",
             value=tokens["access"],
             httponly=True,
-            secure=True,
+            secure=False,
             samesite="Lax",
             max_age=300
         )
@@ -106,7 +106,7 @@ def register(request) :
             key="refresh_token",
             value=tokens["refresh"],
             httponly=True,
-            secure=True,
+            secure=False,
             samesite="Lax",
             max_age=300
         )
@@ -168,7 +168,7 @@ def login(request) :
         key="access_token",
         value=token["access"],
         httponly=True,
-        secure=True,
+        secure=False,
         samesite="Lax",
         max_age=300,
     )
@@ -176,7 +176,7 @@ def login(request) :
         key="refresh_token",
         value=token["refresh"],
         httponly=True,
-        secure=True,
+        secure=False,
         samesite="Lax",
         max_age=300
     )
@@ -444,6 +444,41 @@ def update_project(request, project_id) :
         return Response(
             {
                 "error" : f"Erreur {e}"
+            },
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR
+        )
+    
+@api_view(["DELETE"])
+@permission_classes([IsAuthenticated])
+def delete_project(request, project_id) :
+
+    #On vérifie que le projet appartient bien a l'utilisateur
+    project = Project.objects.filter(id=project_id, user=request.user).first()
+
+    if project is None :
+        return Response(
+            {
+                "error" : "Le projet est introuvble"
+            },
+            status=status.HTTP_404_NOT_FOUND
+        )
+    
+    try:
+        
+        #On supprime le projet
+        project.delete()
+
+        return Response(
+            {
+                    "success": "Projet supprimer avec succès."
+            },
+            status=status.HTTP_200_OK
+        )
+    
+    except Exception:
+        return Response (
+            {
+                "error" : f"Erreur lors de la suppression"
             },
             status=status.HTTP_500_INTERNAL_SERVER_ERROR
         )

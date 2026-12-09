@@ -112,4 +112,32 @@ export class MyProjectComponent {
       console.log(data);
   
   }
+
+  deleteProject(projectId: number){
+    console.log("id du projet:", projectId);
+    //On fait la requête pour supprimer l'objectif
+    this.myProjectService.sendDeleteProject(projectId).subscribe({
+      next: (res) => {
+        if (res.status === 200){
+          if(res.body){
+            this.successMessage.set(res.body.success);
+          }
+
+          //On donne à la snackbar le message
+          this.snackBar.open(
+            this.successMessage(),
+            "Fermer",
+            {
+              duration: 3000
+            }
+          )
+          //On modifi l'affichage du tableau
+         this.myProject = this.myProject.filter((p) => p.id !== projectId);
+        }
+      },
+      error: (err) =>{
+        console.error(err);
+      }
+    })
+  }
 }

@@ -16,7 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from back.back_progress.views import get_csrf, register, login, check_login, logout, me, update_user, createProject, get_my_project, update_objectif, update_project, delete_objectif
+from back.back_progress.views import get_csrf, register, login, check_login, logout, me, update_user, createProject, get_my_project, update_objectif, update_project, delete_objectif, delete_project
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
     TokenRefreshView
@@ -39,4 +39,5 @@ urlpatterns = [
     path('api/update_objectif/', update_objectif),
     path('api/update_project/<int:project_id>/', update_project),
     path('api/delete_objectif/<int:objectif_id>/', delete_objectif),
+    path('api/delete_project/<int:project_id>/', delete_project),
 ]
