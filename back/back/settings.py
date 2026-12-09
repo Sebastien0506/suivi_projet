@@ -29,8 +29,15 @@ ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1"
 ]
+
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+CSRF_COOKIE_SECURE = True
+
+SEESION_COOKIE_SECURE = True
 CSRF_TRUSTED_ORIGINS=[
-    "http://localhost:8080"
+    "http://localhost:8080",
+    "https://localhost"
 ]
 CORS_ALLOW_CREDENTIALS = True
 

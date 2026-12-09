@@ -98,7 +98,7 @@ def register(request) :
             key="access_token",
             value=tokens["access"],
             httponly=True,
-            secure=False,
+            secure=True,
             samesite="Lax",
             max_age=300
         )
@@ -106,7 +106,7 @@ def register(request) :
             key="refresh_token",
             value=tokens["refresh"],
             httponly=True,
-            secure=False,
+            secure=True,
             samesite="Lax",
             max_age=300
         )
@@ -168,7 +168,7 @@ def login(request) :
         key="access_token",
         value=token["access"],
         httponly=True,
-        secure=False,
+        secure=True,
         samesite="Lax",
         max_age=300,
     )
@@ -176,7 +176,7 @@ def login(request) :
         key="refresh_token",
         value=token["refresh"],
         httponly=True,
-        secure=False,
+        secure=True,
         samesite="Lax",
         max_age=300
     )
