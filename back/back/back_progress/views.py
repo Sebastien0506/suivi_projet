@@ -17,6 +17,7 @@ from django.template.loader import render_to_string
 from django.urls import reverse
 from django_rest_passwordreset.signals import reset_password_token_created
 from django.db import DatabaseError, transaction
+from django.conf import settings
 #On crée le jeton csrf
 @ensure_csrf_cookie
 def get_csrf(request) :
@@ -218,7 +219,7 @@ def logout(request) :
 
 @receiver(reset_password_token_created)
 def password_reset_token_created(sender, instance, reset_password_token, *args, **kwargs) :
-
+    
     context = {
         'current_user': reset_password_token.user,
         'username' : reset_password_token.user.username,
@@ -237,13 +238,14 @@ def password_reset_token_created(sender, instance, reset_password_token, *args, 
         #Message
         email_plaintext_message,
         #From
-        "noreply@somehost.local",
+        settings.DEFAULT_FROM_EMAIL,
         #to:
         [reset_password_token.user.email]
     )
 
     msg.attach_alternative(email_html_message, "text/html")
-    msg.send()
+    msg.send(fail_silently=False)
+    
 
 #View pour récupérer les informations de l'utilisateur
 @api_view(["GET"])

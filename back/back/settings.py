@@ -11,7 +11,7 @@ https://docs.djangoproject.com/en/5.0/ref/settings/
 """
 
 from pathlib import Path
-
+import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -46,10 +46,18 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:8080"
 ]
 
-EMAIL_HOST = 'sandbox.smtp.mailtrap.io'
-EMAIL_HOST_USER = '91c50dc4ee469e'
-EMAIL_HOST_PASSWORD = '8a85d77e584124'
-EMAIL_PORT = '2525'
+# EMAIL_HOST = 'sandbox.smtp.mailtrap.io'
+# EMAIL_HOST_USER = '91c50dc4ee469e'
+# EMAIL_HOST_PASSWORD = '8a85d77e584124'
+# EMAIL_PORT = '2525'
+
+EMAIL_BACKEND = "anymail.backends.resend.EmailBackend"
+
+ANYMAIL = {
+    "RESEND_API_KEY": os.getenv("RESEND_API_KEY")
+}
+
+DEFAULT_FROM_EMAIL = "onboarding@resend.dev"
 
 # Application definition
 
@@ -57,6 +65,7 @@ INSTALLED_APPS = [
     'back.back_progress',
     'django.contrib.admin',
     'corsheaders',
+    'anymail',
     'rest_framework_simplejwt.token_blacklist',
     'django.contrib.auth',
     'rest_framework',
