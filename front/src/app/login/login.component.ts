@@ -8,17 +8,17 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { RouterLink } from '@angular/router';
 import { MatDialogRef } from '@angular/material/dialog';
 import { LoggedService } from '../logged.service';
-
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [MatInputModule, MatFormFieldModule, MatButtonModule, FormsModule, ReactiveFormsModule, RouterLink],
+  imports: [MatInputModule, MatFormFieldModule, MatButtonModule, FormsModule, ReactiveFormsModule],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
 })
 export class LoginComponent {
-    constructor(private LoginService: LoginService, private logged: LoggedService){}
+    constructor(private LoginService: LoginService, private logged: LoggedService, private router: Router){}
 
     emailInput = new FormControl("");
     passwordInput = new FormControl("");
@@ -156,5 +156,11 @@ export class LoginComponent {
           console.error("Erreur lors de la connexion");
         }
       });
+    }
+
+    redirectResetPassword(){
+      this.router.navigate(["/pageResetPassword"]);
+
+      this.dialoRef.close();
     }
 }

@@ -28,7 +28,7 @@ export class DialogLoginRegisterComponent {
     const dialogRef = this.dialog.open(LoginComponent, {width: "400px", height: "600px"});
     //Après avoir fermer le formulaire on redirige l'utilisateur
     dialogRef.afterClosed().subscribe(result => {
-      this.router.navigate(["/"]);
+      // this.router.navigate(["/"]);
       //On appel la fonction pour fermer tous les dialogs
       this.closeDialog();
     })
